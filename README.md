@@ -36,9 +36,14 @@ In Claude Code, this repository is its own plugin marketplace. No clone, no scri
 
 The skills are then `/fp-control:fp-control` and `/fp-control:fp-control-html` (Claude Code prefixes plugin skills with the plugin name), and they still trigger on their own when you talk about function points or ask for a report. The assets and references ship inside the plugin: nothing goes to `~/.fp-control/`.
 
-**Updating:** `/plugin marketplace update fp-control`, or turn on auto-update for the marketplace in `/plugin`. Users receive an update only when `version` in `.claude-plugin/plugin.json` changes: commits on `main` without a version bump are not offered to existing installs. Restart Claude Code after an update.
+**Updating:** `/plugin marketplace update fp-control`, or turn on auto-update for the marketplace in `/plugin`. The plugin is installed from the `release` branch, not `main` (see `.claude-plugin/marketplace.json`), and an update is offered only when `version` in its `.claude-plugin/plugin.json` changes. Work merged on `main` reaches nobody until it is released. Restart Claude Code after an update.
 
-**Releasing (maintainers):** bump `version` in `.claude-plugin/plugin.json` (semver: patch for fixes, minor for new behaviour, major when existing `.fpa.yaml` files or commands break) and add a matching entry to `CHANGELOG.md`, in the same commit.
+**Releasing (maintainers):**
+
+1. On `main`, bump `version` in `.claude-plugin/plugin.json` (semver: patch for fixes, minor for new behaviour, major when existing `.fpa.yaml` files or commands break) and add a matching entry to `CHANGELOG.md`, in the same commit.
+2. Fast-forward `release` to that commit: `git push origin main:release`. Never commit on `release` directly.
+
+Releasing without a version bump ships nothing to existing installs, and new installs would get different files under the same version number: always bump.
 
 **Already installed with `install.sh`?** Run `bash install.sh uninstall` first, otherwise you get two copies of each skill (`/fp-control` from `~/.claude/commands` and `/fp-control:fp-control` from the plugin) that drift apart.
 

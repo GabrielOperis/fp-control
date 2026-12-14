@@ -8,7 +8,11 @@
   "plugins": [
     {
       "name": "fp-control",
-      "source": "./",
+      "source": {
+        "source": "github",
+        "repo": "adautomeira/fp-control",
+        "ref": "release"
+      },
       "description": "IFPUG Function Point Analysis (/fp-control) and HTML report (/fp-control-html)."
     }
   ]
