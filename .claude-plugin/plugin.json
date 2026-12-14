@@ -1,0 +1,12 @@
+{
+  "name": "fp-control",
+  "description": "IFPUG Function Point Analysis: count a system or an enhancement, save it as .fpa.yaml, and generate a self-contained HTML report.",
+  "author": {
+    "name": "Adauto Meira",
+    "url": "https://github.com/adautomeira"
+  },
+  "homepage": "https://github.com/adautomeira/fp-control",
+  "repository": "https://github.com/adautomeira/fp-control",
+  "license": "MIT",
+  "keywords": ["function-points", "ifpug", "fpa", "estimation"]
+}
