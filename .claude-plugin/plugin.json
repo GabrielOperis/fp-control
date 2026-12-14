@@ -1,5 +1,6 @@
 {
   "name": "fp-control",
+  "version": "1.0.0",
   "description": "IFPUG Function Point Analysis: count a system or an enhancement, save it as .fpa.yaml, and generate a self-contained HTML report.",
   "author": {
     "name": "Adauto Meira",
